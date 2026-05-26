@@ -19,6 +19,13 @@
                         <div class="card-body">
                             <h5 class="card-title">{{ $article->titolo }}</h5>
                             <p class="card-subtitle">{{ $article->descrizione }}</p>
+                            <ul></ul>
+                            @forelse ($article->tags as $tag)
+                                <li>{{$tag->name}}</li>
+                            @empty
+                                
+                            @endforelse
+                            </ul>
                             <p class="card-text">{{ $article->prezzo }} €</p>
                         </div>
                     </div>

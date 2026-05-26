@@ -37,6 +37,12 @@
                             <button class="nav-link" type="submit">Logout</button>
                         </form>
                     </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ route('tag.create') }}">Crea una categoria</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ route('tag.index') }}">tutte le categorie</a>
+                    </li>
                 @endauth
             </ul>
         </div>

@@ -3,6 +3,7 @@
 use App\Http\Controllers\ArticleController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\PublicController;
+use App\Http\Controllers\TagController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [PublicController::class, 'home'])->name('home');
@@ -22,3 +23,8 @@ Route::put('article/update/{article}', [ArticleController::class, 'update'])->na
 Route::delete('article/delete/{article}', [ArticleController::class, 'destroy'])->name('article.delete')->middleware('auth');
 
 Route::get('/user/profile', [PublicController::class, 'profile'])->name('user.profile')->middleware('auth');
+
+Route::get('/tag/create', [TagController::class, 'create'])->name('tag.create');
+Route::post('/tag/create/submit',[TagController::class, 'store'])->name('tag.submit');
+Route::get('/tag/index',[TagController::class, 'index'])->name('tag.index');
+Route::get('/tag/show/{tag}',[TagController::class, 'show'])->name('tag.show');

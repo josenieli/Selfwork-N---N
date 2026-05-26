@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\AricleEditRequest;
 use App\Http\Requests\ArticleCreateRequest;
 use App\Models\Article;
+use App\Models\Tag;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -26,30 +27,34 @@ class ArticleController extends Controller
      */
     public function create()
     {
-        return view('article.create');
+        $tags = Tag::all();
+        return view('article.create', compact('tags'));
     }
 
     /**
      * Store a newly created resource in storage.
      */
-    public function store(ArticleCreateRequest $request, Article $article)
-    {
-        if ($request->hasFile('img')) {
-        $img = $request->file('img')->store('img', 'public');
-        } else {
-        $img = null;
-        }
-        Article::create([
-            'titolo'=> $request->titolo,
-            'autore'=> $request->autore,
-            'descrizione'=> $request->descrizione,
-            'prezzo'=> $request->prezzo,
-            'img'=> $img,
-            'user_id'=> Auth::user()->id
-        ]);
-        return redirect()->back()->with('message', 'articolo inserito con successo');
-    
+    public function store(ArticleCreateRequest $request)
+{
+    $img = $request->hasFile('img')
+        ? $request->file('img')->store('img', 'public')
+        : null;
+
+    $article = Article::create([
+        'titolo' => $request->titolo,
+        'autore' => $request->autore,
+        'descrizione' => $request->descrizione,
+        'prezzo' => $request->prezzo,
+        'img' => $img,
+        'user_id' => Auth::id(),
+    ]);
+
+    if ($request->filled('tags')) {
+        $article->tags()->attach($request->tags);
     }
+
+    return redirect()->back()->with('message', 'articolo inserito con successo');
+}
 
     /**
      * Display the specified resource.

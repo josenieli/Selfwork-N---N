@@ -39,6 +39,13 @@
                         <label for="img" class="form-label">Inserisci immagine</label>
                         <input name="img" type="file" class="form-control d-flex me-3" id="img">
                     </div>
+                    <div class="mb-3">
+                        @foreach ($tags as $tag)
+                            <input type="checkbox" id="{{'tagCheck' . $tag->id}}" name="tags[]" value="{{$tag->id}}">
+                            <label for="{{'tagCheck' . $tag->id}}">{{$tag->name}}</label>
+                        @endforeach
+                        <p>Non vedi la categoria corretta? <a href="{{route('tag.create')}}">Inseriscila tu</a></p>
+                    </div>
                     <button type="submit" class="btn btn-primary">Crea articolo</button>
                 </form>
 
